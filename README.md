@@ -132,6 +132,8 @@ Model prices in the code, per million tokens (input / output): Opus $4 / $20, So
 
 The dates come from the project's private Git history (56 commits, 12–14 Nov 2026) and its dated method list. That history is not published, because it contains client details. Later work (Nov – Dec) was not committed at the time; it is included in this snapshot. From now on, new work is committed here.
 
+**How it was built:** by me with AI coding assistants (Claude Code). I designed, directed, tested and reviewed every part.
+
 | Date (2026) | Milestone |
 |---|---|
 | 12 Nov | Engine skeleton, crawler, Search Console sync, `seo` CLI and tests; IndexNow; new dashboard (overview, site audit, page speed, keywords); optional paid data behind a hard monthly budget; one-click setup assistant |
