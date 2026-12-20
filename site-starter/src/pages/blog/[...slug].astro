@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import seo from '../../../seo.config.json';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const authors = seo.authors as Record<string, { name: string; url: string; jobTitle?: string }>;
+const author = authors[d.author] ?? authors.default;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const fmt = (x: Date) => x.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.heading ?? d.title,
+  description: d.description,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  mainEntityOfPage: url,
+  image: new URL(d.image ?? seo.site.defaultImage, Astro.site).href,
+  author: { '@type': 'Person', name: author.name, url: new URL(author.url, Astro.site).href },
+  publisher: { '@id': new URL('/#organization', Astro.site).href },
+};
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: d.heading ?? d.title, item: url },
+  ],
+};
+const extra = d.schema ? (Array.isArray(d.schema) ? d.schema : [d.schema]) : [];
+---
+<Base title={d.title} description={d.description} canonical={d.canonical} robots={d.robots} image={d.image}
+      type="article" schema={[articleSchema, breadcrumbs, ...extra]}>
+  <article class="post">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+    <h1>{d.heading ?? d.title}</h1>
+    <p class="byline">
+      By <a href={author.url}>{author.name}</a>{author.jobTitle && `, ${author.jobTitle}`} ·
+      <time datetime={d.pubDate.toISOString()}>{fmt(d.pubDate)}</time>
+      {d.updatedDate && <> · Updated <time datetime={d.updatedDate.toISOString()}>{fmt(d.updatedDate)}</time></>}
+    </p>
+    <Content />
+  </article>
+</Base>

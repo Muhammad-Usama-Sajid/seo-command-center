@@ -1,0 +1,42 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local data and secrets — never commit
+*.db
+*.db-wal
+*.db-shm
+client_secret*.json
+credentials*.json
+.env
+.env.*
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# JS (desktop/, site-starter/ later)
+node_modules/
+
+# Machine-specific MCP registration (see README)
+.mcp.json
+
+# Astro build output
+site-starter/dist/
+site-starter/.astro/
+
+# machine-specific: written by `seo claude-plugin`
+claude-plugin/.mcp.json
+# Moving to another PC: the restore folder and packages may hold saved keys
+_move/
+SEO-Command-Center-*.zip
+# The tool's own data and programs (owner, 15 Dec 2026: everything in this folder on D)
+/data/
+/runtime/

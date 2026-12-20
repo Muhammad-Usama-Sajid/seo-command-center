@@ -1,0 +1,102 @@
+---
+import seo from '../../seo.config.json';
+import JsonLd from '../components/JsonLd.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  robots?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  schema?: object | object[];
+}
+
+const { title, description = seo.site.description, canonical, robots, image, type = 'website', schema } = Astro.props;
+const self = new URL(Astro.url.pathname, Astro.site).href;
+const canonicalUrl = canonical ?? self;
+const ogImage = new URL(image ?? seo.site.defaultImage, Astro.site).href;
+const isHome = Astro.url.pathname === '/';
+const fullTitle = isHome || title.includes(seo.site.name) ? title : `${title} | ${seo.site.name}`;
+
+const org = seo.organization;
+const address = Object.values(org.address).some(Boolean) ? { '@type': 'PostalAddress', ...org.address } : undefined;
+const siteSchema = isHome
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': org.type,
+        '@id': new URL('/#organization', Astro.site).href,
+        name: seo.site.name,
+        legalName: org.legalName || undefined,
+        url: Astro.site?.href,
+        logo: new URL(org.logo, Astro.site).href,
+        description: seo.site.description,
+        email: org.email || undefined,
+        telephone: org.telephone || undefined,
+        address,
+        areaServed: org.areaServed.length ? org.areaServed : undefined,
+        sameAs: org.sameAs.length ? org.sameAs : undefined,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': new URL('/#website', Astro.site).href,
+        name: seo.site.name,
+        url: Astro.site?.href,
+        inLanguage: seo.site.language,
+        publisher: { '@id': new URL('/#organization', Astro.site).href },
+      },
+    ]
+  : [];
+const pageSchema = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+<!doctype html>
+<html lang={seo.site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonicalUrl} />
+    {robots && <meta name="robots" content={robots} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={seo.site.name} />
+    <meta property="og:locale" content={seo.site.locale} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${seo.site.name} blog`} href="/rss.xml" />
+    {[...siteSchema, ...pageSchema].map((s) => <JsonLd data={s} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{seo.site.name}</a>
+        <nav aria-label="Main">
+          {seo.nav.map((item) => (
+            <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; {new Date().getFullYear()} {seo.site.name}</p>
+        <nav aria-label="Footer">
+          {seo.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

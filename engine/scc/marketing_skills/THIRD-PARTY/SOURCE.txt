@@ -1,0 +1,8 @@
+Source: https://github.com/coreyhaines31/marketingskills
+Commit: 1f837447b20bb6f0e72d87b80ece1c221c362c7d
+Copied: 2026-11-16
+Licence: MIT (see LICENSE).
+
+The 53 skill folders next to this one are copied from that repository without their evals/ test folders,
+otherwise unchanged. They are part of SEO Command Center: the Marketing screen reads a skill's SKILL.md and
+gives it to Claude Code for one run (no Claude plugin is installed). business-profile/ is this tool's own.

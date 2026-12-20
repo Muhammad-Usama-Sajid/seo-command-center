@@ -1,0 +1,12 @@
+{
+  "name": "seo-command-center-local",
+  "owner": { "name": "SEO Command Center" },
+  "description": "Local marketplace for the SEO Command Center Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "seo-command-center",
+      "source": "./claude-plugin",
+      "description": "Approval-gated SEO: audit, speed, keywords, backlinks, AI visibility and reports through the local seo-mcp server."
+    }
+  ]
+}

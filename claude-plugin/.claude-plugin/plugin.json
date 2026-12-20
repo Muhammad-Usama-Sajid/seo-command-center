@@ -1,0 +1,8 @@
+{
+  "name": "seo-command-center",
+  "version": "0.2.0",
+  "description": "Approval-gated SEO for WordPress and Git sites: audit, speed, keywords, backlinks, AI visibility and reports. Claude proposes; you approve.",
+  "author": { "name": "SEO Command Center" },
+  "license": "MIT",
+  "keywords": ["seo", "audit", "geo", "aeo", "search-console", "mcp"]
+}

@@ -1,0 +1,51 @@
+{
+  "$comment": "Read by the site and by SEO Command Center. Replace every TODO before launch; never invent facts.",
+  "site": {
+    "name": "TODO Agency Name",
+    "url": "https://example.com",
+    "language": "en",
+    "locale": "en_US",
+    "description": "TODO: one sentence saying what you do and for whom.",
+    "defaultImage": "/og-default.png"
+  },
+  "organization": {
+    "type": "ProfessionalService",
+    "legalName": "TODO",
+    "logo": "/logo.png",
+    "email": "",
+    "telephone": "",
+    "address": {
+      "streetAddress": "",
+      "addressLocality": "",
+      "addressRegion": "",
+      "postalCode": "",
+      "addressCountry": ""
+    },
+    "areaServed": [],
+    "sameAs": []
+  },
+  "authors": {
+    "default": {
+      "name": "TODO Author Name",
+      "url": "/about/",
+      "jobTitle": "TODO"
+    }
+  },
+  "nav": [
+    { "label": "Services", "href": "/services/" },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "aiCrawlers": {
+    "$comment": "true = allowed in robots.txt. Search bots let AI assistants cite you.",
+    "OAI-SearchBot": true,
+    "ChatGPT-User": true,
+    "Claude-SearchBot": true,
+    "Claude-User": true,
+    "PerplexityBot": true,
+    "GPTBot": true,
+    "ClaudeBot": true,
+    "Google-Extended": true
+  }
+}
