@@ -128,6 +128,17 @@ Model prices in the code, per million tokens (input / output): Opus $4 / $20, So
 - **Prompt-injection defence.** Text inside screenshots is treated as page content, never as instructions.
 - **Windows polish.** Helper processes start without console windows, and the installer rebuilds a virtual environment copied from another PC.
 
+## Development timeline
+
+The dates come from the project's private Git history (56 commits, 12–14 Nov 2026) and its dated method list. That history is not published, because it contains client details. Later work (Nov – Dec) was not committed at the time; it is included in this snapshot. From now on, new work is committed here.
+
+| Date (2026) | Milestone |
+|---|---|
+| 12 Nov | Engine skeleton, crawler, Search Console sync, `seo` CLI and tests; IndexNow; new dashboard (overview, site audit, page speed, keywords); optional paid data behind a hard monthly budget; one-click setup assistant |
+| 13 Nov | Prospect Snapshot (client-site check with report and emails); research reports turned into a ranked feature plan |
+| 14 Nov – mid Dec | Testing on real client sites; scoring calibrated by hand-graded audits; local AI (Ollama) design review; Places / local SEO; marketing skills |
+| 20 Dec | This public snapshot |
+
 ## Size
 
 | Part | Files | Lines |
